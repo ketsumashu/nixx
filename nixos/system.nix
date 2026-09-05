@@ -6,16 +6,14 @@
   ...
 }:
 let
-  ccacheWrapper = pkgs.ccacheWrapper.override {
-    extraConfig = ''
-      export CCACHE_COMPRESS=1
-      export CCACHE_SLOPPINESS=random_seed
-      export CCACHE_DIR=/var/cache/ccache
-      export CCACHE_UMASK=007
-    '';
-  };
+  kernelCcacheGcc = pkgs.writeShellScript "kernel-ccache-gcc" ''
+    export CCACHE_COMPRESS=1
+    export CCACHE_SLOPPINESS=random_seed
+    export CCACHE_DIR=/var/cache/ccache
+    export CCACHE_UMASK=007
 
-  kernelCcacheStdenv = pkgs.stdenvAdapters.overrideCC pkgs.stdenv ccacheWrapper;
+    exec ${pkgs.ccache}/bin/ccache ${pkgs.stdenv.cc.cc}/bin/gcc "$@"
+  '';
 in
 {
   imports = [ (modulesPath + "/installer/scan/not-detected.nix") ];
@@ -33,6 +31,7 @@ in
       kernelModules = [ ];
       systemd.enable = true;
     };
+
     loader = {
       grub = {
         enable = true;
@@ -45,19 +44,24 @@ in
       efi.canTouchEfiVariables = true;
       timeout = 1;
     };
+
     kernelModules = [
       "kvm-amd"
       "v4l2loopback"
       "ntsync"
     ];
+
     supportedFilesystems = [ "ntfs" ];
     blacklistedKernelModules = [ "k10temp" ];
 
     kernelPackages = pkgs.linuxKernel.packagesFor (
-      pkgs.linuxPackages_latest.kernel.override {
-        stdenv = kernelCcacheStdenv;
-      }
+      pkgs.linuxPackages_latest.kernel.override (old: {
+        extraMakeFlags = (old.extraMakeFlags or [ ]) ++ [
+          "CC=${kernelCcacheGcc}"
+        ];
+      })
     );
+
     kernelPatches = [
       {
         name = "preempt-rt";
@@ -72,14 +76,18 @@ in
         };
       }
     ];
+
     tmp.cleanOnBoot = true;
+
     extraModulePackages = with config.boot.kernelPackages; [
       zenpower
       v4l2loopback
     ];
+
     extraModprobeConfig = ''
       options v4l2loopback devices=1 video_nr=1 card_label="OBS Cam" exclusive_caps=1
     '';
+
     kernelParams = [
       "amdgpu.dcfeaturemask=0x402"
     ];
@@ -89,14 +97,17 @@ in
     device = "/dev/disk/by-uuid/1f97ab8a-6326-464c-bb68-b1ce6cefd75e";
     fsType = "ext4";
   };
+
   fileSystems."/home/mashu/data" = {
     device = "/dev/disk/by-uuid/4deb919e-8d75-4ed0-b146-a7c14952f0f8";
     fsType = "ext4";
   };
+
   fileSystems."/home/mashu/game" = {
     device = "/dev/disk/by-uuid/4120c184-02bc-4d35-a325-824269c260e0";
     fsType = "ext4";
   };
+
   fileSystems."/boot" = {
     device = "/dev/disk/by-uuid/E58F-0428";
     fsType = "vfat";
