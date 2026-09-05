@@ -5,6 +5,18 @@
   pkgs,
   ...
 }:
+let
+  ccacheWrapper = pkgs.ccacheWrapper.override {
+    extraConfig = ''
+      export CCACHE_COMPRESS=1
+      export CCACHE_SLOPPINESS=random_seed
+      export CCACHE_DIR=/var/cache/ccache
+      export CCACHE_UMASK=007
+    '';
+  };
+
+  kernelCcacheStdenv = pkgs.stdenvAdapters.overrideCC pkgs.stdenv ccacheWrapper;
+in
 {
   imports = [ (modulesPath + "/installer/scan/not-detected.nix") ];
 
@@ -40,7 +52,12 @@
     ];
     supportedFilesystems = [ "ntfs" ];
     blacklistedKernelModules = [ "k10temp" ];
-    kernelPackages = pkgs.linuxPackages_latest;
+
+    kernelPackages = pkgs.linuxKernel.packagesFor (
+      pkgs.linuxPackages_latest.kernel.override {
+        stdenv = kernelCcacheStdenv;
+      }
+    );
     kernelPatches = [
       {
         name = "preempt-rt";
