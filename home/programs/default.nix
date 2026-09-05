@@ -39,7 +39,7 @@
     file
     lazygit
     python3
-    mangohud
     pipeasio
+    yafetch
   ];
 }
