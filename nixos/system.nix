@@ -6,13 +6,26 @@
   ...
 }:
 let
+  realGcc = lib.getExe pkgs.stdenv.cc.cc;
+
   kernelCcacheGcc = pkgs.writeShellScript "kernel-ccache-gcc" ''
     export CCACHE_COMPRESS=1
     export CCACHE_SLOPPINESS=random_seed
     export CCACHE_DIR=/var/cache/ccache
     export CCACHE_UMASK=007
 
-    exec ${pkgs.ccache}/bin/ccache ${pkgs.stdenv.cc.cc}/bin/gcc "$@"
+    # Linux Kconfig probes the assembler through:
+    #
+    #   $CC -Wa,--version -c -x assembler ...
+    #
+    # Let the real compiler handle this probe directly.
+    for arg in "$@"; do
+      if [ "$arg" = "-Wa,--version" ]; then
+        exec ${realGcc} "$@"
+      fi
+    done
+
+    exec ${lib.getExe pkgs.ccache} ${realGcc} "$@"
   '';
 in
 {
@@ -134,5 +147,6 @@ in
   };
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
+
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 }
