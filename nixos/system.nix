@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   lib,
   modulesPath,
   pkgs,
@@ -40,7 +41,7 @@
     ];
     supportedFilesystems = [ "ntfs" ];
     blacklistedKernelModules = [ "k10temp" ];
-    kernelPackages = pkgs.linuxPackages_latest;
+    kernelPackages = inputs.nixpkgs-rt.legacyPackages.${pkgs.stdenv.hostPlatform.system}.linuxPackages_latest;
     kernelPatches = [
       {
         name = "preempt-rt";
