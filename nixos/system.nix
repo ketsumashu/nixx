@@ -23,16 +23,12 @@
       systemd.enable = true;
     };
     loader = {
-      grub = {
+      systemd-boot = {
         enable = true;
-        efiSupport = true;
-        device = "nodev";
-        useOSProber = true;
-        gfxmodeEfi = "2560x1440x32";
-        theme = "${pkgs.kdePackages.breeze-grub}/grub/themes/breeze";
+        configurationLimit = 5;
       };
       efi.canTouchEfiVariables = true;
-      timeout = 1;
+      timeout = 5;
     };
     kernelModules = [
       "kvm-amd"
@@ -41,7 +37,8 @@
     ];
     supportedFilesystems = [ "ntfs" ];
     blacklistedKernelModules = [ "k10temp" ];
-    kernelPackages = inputs.nixpkgs-rt.legacyPackages.${pkgs.stdenv.hostPlatform.system}.linuxPackages_latest;
+    kernelPackages =
+      inputs.nixpkgs-rt.legacyPackages.${pkgs.stdenv.hostPlatform.system}.linuxPackages_latest;
     kernelPatches = [
       {
         name = "preempt-rt";
@@ -67,6 +64,13 @@
     kernelParams = [
       "amdgpu.dcfeaturemask=0x402"
     ];
+  };
+
+  specialisation."linux-zen".configuration = {
+    boot = {
+      kernelPackages = lib.mkForce pkgs.linuxPackages_zen;
+      kernelPatches = lib.mkForce [ ];
+    };
   };
 
   fileSystems."/" = {
