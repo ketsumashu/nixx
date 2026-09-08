@@ -38,22 +38,7 @@
     ];
     supportedFilesystems = [ "ntfs" ];
     blacklistedKernelModules = [ "k10temp" ];
-    kernelPackages =
-      inputs.nixpkgs-rt.legacyPackages.${pkgs.stdenv.hostPlatform.system}.linuxPackages_latest;
-    kernelPatches = [
-      {
-        name = "preempt-rt";
-        patch = null;
-
-        structuredExtraConfig = with lib.kernel; {
-          EXPERT = yes;
-          PREEMPT_RT = yes;
-
-          DRM_I915_GVT = lib.mkForce unset;
-          DRM_I915_GVT_KVMGT = lib.mkForce unset;
-        };
-      }
-    ];
+    kernelPackages = pkgs.linuxPackages_latest;
     tmp.cleanOnBoot = true;
     extraModulePackages = with config.boot.kernelPackages; [
       zenpower
@@ -65,13 +50,6 @@
     kernelParams = [
       "amdgpu.dcfeaturemask=0x402"
     ];
-  };
-
-  specialisation."linux-zen".configuration = {
-    boot = {
-      kernelPackages = lib.mkForce pkgs.linuxPackages_zen;
-      kernelPatches = lib.mkForce [ ];
-    };
   };
 
   fileSystems."/" = {
