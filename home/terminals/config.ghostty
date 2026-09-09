@@ -1,7 +1,7 @@
-adjust-cell-height = "40%"
-adjust-cell-width = "10%"
+adjust-cell-height = "50%"
+adjust-cell-width = "0%"
 background-opacity = 0.800000
-background-blur = true
+background-blur =  false
 command = "fish"
 font-family = "Terminus"
 font-family = "Shinonome"
