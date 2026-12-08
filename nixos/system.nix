@@ -20,7 +20,6 @@
         "sd_mod"
       ];
       kernelModules = [ ];
-      systemd.enable = true;
     };
     loader = {
       systemd-boot = {
