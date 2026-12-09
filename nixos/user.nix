@@ -6,6 +6,7 @@
       "networkmanager"
       "wheel"
       "audio"
+      "dialout"
     ];
   };
   environment.variables = {

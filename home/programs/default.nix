@@ -40,6 +40,6 @@
     lazygit
     python3
     pipeasio
-    yafetch
+    zmkBATx
   ];
 }
