@@ -35,6 +35,9 @@
         via
         vial
       ];
+      extraRules = ''
+        ACTION=="add|change", SUBSYSTEM=="usb", ATTR{idVendor}=="8087", ATTR{idProduct}=="0029", TEST=="power/control", ATTR{power/control}="on"
+      '';
     };
   };
   security.rtkit.enable = true;
