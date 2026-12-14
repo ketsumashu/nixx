@@ -88,6 +88,45 @@
     };
   };
 
+  services.sunshine = {
+    enable = true;
+    autoStart = false;
+    openFirewall = true;
+    settings = {
+      capture = "wlr";
+      output_name = "iphone-duo";
+      origin_web_ui_allowed = "pc";
+    };
+    applications.apps = [
+      {
+        name = "iPhone Duo";
+        image-path = "desktop.png";
+      }
+    ];
+  };
+
+  systemd.user.services.sunshine =
+    let
+      umbrielConfig = config.home-manager.users.mashu.programs.umbriel;
+      umbriel = lib.getExe umbrielConfig.package;
+      output = config.services.sunshine.settings.output_name;
+      mode = umbrielConfig.settings.output.${output}.mode;
+    in
+    {
+      wantedBy = [ "umbriel-session.target" ];
+      after = [ "umbriel.service" ];
+      partOf = [ "umbriel-session.target" ];
+      serviceConfig.ExecStartPre = pkgs.writeShellScript "create-iphone-duo-output" ''
+        set -eu
+        outputs="$(${umbriel} outputs --json)"
+        if printf '%s\n' "$outputs" | ${lib.getExe pkgs.jq} -e --arg name ${lib.escapeShellArg output} \
+          'any(.[]; .name == $name and .enabled)' >/dev/null; then
+          exit 0
+        fi
+        exec ${umbriel} output-create ${lib.escapeShellArg output} ${lib.escapeShellArg mode}
+      '';
+    };
+
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 }

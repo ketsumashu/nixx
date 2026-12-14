@@ -18,6 +18,7 @@
         focus_on_activate = true;
         autostart = [
           "steam -silent"
+          "zmkbatx"
           "yaskkserv2 --google-suggest ${config.home.homeDirectory}/nixx/home/libskk/jisyo.yaskkserv2 && fcitx5"
           "sleep 5 && discord --gtk-version=4 --ozone-platform-hint=auto --wayland-text-input-version=3"
           "sleep 10 && openrgb --startminimized -p ${config.home.homeDirectory}/.config/OpenRGB/pro.orp"
@@ -120,6 +121,15 @@
           position = [
             2560
             (-335)
+          ];
+        };
+        iphone-duo = {
+          mode = "2670x1878@120";
+          scale = 1.5;
+          # Center the inner display below HDMI-A-1.
+          position = [
+            3590
+            1825
           ];
         };
       };
