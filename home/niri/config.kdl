@@ -61,9 +61,9 @@ layout {
 }
 
 spawn-at-startup "sh" "-c" "steam -silent"
-spawn-at-startup "sh" "-c" "yaskkserv2 --google-suggest /home/mashu/nixx/home/libskk/jisyo.yaskkserv2 && fcitx5"
+spawn-at-startup "sh" "-c" "yaskkserv2 --google-suggest /home/mashu/nixx/home/libskk/jisyo.yaskkserv2 && fcitx5 -rd"
 spawn-at-startup "sh" "-c" " sleep 5 && discord --gtk-version=4 --ozone-platform-hint=auto --wayland-text-input-version=3"
-spawn-at-startup "sh" "-c" " sleep 10 && openrgb --startminimized -p /home/mashu/.config/OpenRGB/pro.orp"
+spawn-at-startup "sh" "-c" " sleep 5 && openrgb --startminimized -p /home/mashu/.config/OpenRGB/OpenRGB.json"
 
 hotkey-overlay {
     skip-at-startup
