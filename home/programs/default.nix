@@ -40,6 +40,7 @@
     lazygit
     python3
     pipeasio
-    zmkBATx
+    zmkbatx
+    imagemagick
   ];
 }
