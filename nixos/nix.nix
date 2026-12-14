@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
 {
   nixpkgs.config.allowUnfree = true;
 
@@ -56,7 +56,10 @@
   };
   xdg.portal = {
     enable = true;
-    extraPortals = [ pkgs.xdg-desktop-portal-gnome ];
+    extraPortals = [
+      pkgs.xdg-desktop-portal-gnome
+      inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-umbriel
+    ];
     configPackages = with pkgs; [
       xdg-desktop-portal-gnome
       xdg-desktop-portal-gtk
@@ -70,6 +73,10 @@
       };
       hyprland.default = [
         "hyprland"
+        "gtk"
+      ];
+      umbriel.default = [
+        "umbriel"
         "gtk"
       ];
     };
