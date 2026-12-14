@@ -124,11 +124,11 @@
           ];
         };
         iphone-duo = {
-          mode = "2670x1878@120";
-          scale = 1.5;
+          mode = "2852x2006@120";
+          scale = 2;
           # Center the inner display below HDMI-A-1.
           position = [
-            3590
+            3813
             1825
           ];
         };
