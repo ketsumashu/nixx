@@ -7,6 +7,7 @@
       "wheel"
       "audio"
       "dialout"
+      "vboxusers"
     ];
   };
   environment.variables = {
