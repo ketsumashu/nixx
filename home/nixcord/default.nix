@@ -5,10 +5,7 @@
     enable = true;
     discord.phoenix = {
       enable = true;
-      #krisp.enable = true;
-      #clientMod = "vencord";
-      clientMod = "sunbird";
-      openASAR.enable = false;
+      #clientMod = "sunbird";
     };
     quickCss = ''
       * {
@@ -16,10 +13,13 @@
       }
     '';
     config = {
-      useQuickCss = true;
-      enabledThemes = [
-        "noctalia.theme.css"
-      ];
+      #useQuickCss = true;
+      #enabledThemes = [
+      #  "noctalia.theme.css"
+      #];
+      #plugins.sunbird = {
+      #  native-titlebar.enable = true;
+      #};
     };
   };
 }
