@@ -3,10 +3,11 @@
 
   programs.nixcord = {
     enable = true;
-    discord.electron = {
+    discord.phoenix = {
       enable = true;
-      krisp.enable = true;
-      clientMod = "vencord";
+      #krisp.enable = true;
+      #clientMod = "vencord";
+      clientMod = "sunbird";
       openASAR.enable = false;
     };
     quickCss = ''
