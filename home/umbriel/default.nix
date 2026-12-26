@@ -19,7 +19,7 @@
         autostart = [
           "steam -silent"
           "yaskkserv2 --google-suggest ${config.home.homeDirectory}/nixx/home/libskk/jisyo.yaskkserv2 && fcitx5"
-          "sleep 5 && discord --gtk-version=4 --ozone-platform-hint=auto --wayland-text-input-version=3"
+          "sleep 5 && discord-phoenix --gtk-version=4 --ozone-platform-hint=auto --wayland-text-input-version=3"
           "sleep 10 && openrgb --startminimized -p ${config.home.homeDirectory}/.config/OpenRGB/pro.orp"
         ];
       };
