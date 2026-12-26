@@ -3,9 +3,10 @@
 
   programs.nixcord = {
     enable = true;
-    discord = {
+    discord.electron = {
+      enable = true;
       krisp.enable = true;
-      vencord.enable = true;
+      clientMod = "vencord";
       openASAR.enable = false;
     };
     quickCss = ''
